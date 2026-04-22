@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — CottonGuard AI</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    {% include 'navbar.html' %}
+
+    <section class="max-w-6xl mx-auto px-6 py-10">
+
+        <!-- PROFILE + PASSWORD GRID -->
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <!-- PROFILE CARD -->
+            <div class="bg-white shadow rounded-2xl p-6">
+
+                <h2 class="text-2xl font-bold text-indigo-700 text-center">Profile</h2>
+                <hr class="my-3">
+
+                <form action="/update" method="post" class="space-y-4">
+
+                    <div>
+                        <label class="font-medium" for="name">Username</label>
+                        <input type="text" name="name" id="name" value="{{ details.username }}"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-indigo-200">
+                    </div>
+
+                    <div>
+                        <label class="font-medium" for="email">Email</label>
+                        <input type="email" name="email" id="email" value="{{ details.email }}"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-indigo-200">
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit"
+                            class="bg-indigo-600 text-white px-6 py-2 rounded-xl hover:bg-indigo-700 transition">
+                            Update
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- CHANGE PASSWORD CARD -->
+            <div class="bg-white shadow rounded-2xl p-6">
+
+                <h2 class="text-2xl font-bold text-green-700 text-center">Change Password</h2>
+                <hr class="my-3">
+
+                <form action="/changePassword" method="post" class="space-y-4">
+
+                    <div>
+                        <label class="font-medium" for="oldPass">Old Password</label>
+                        <input type="password" name="oldPass" id="oldPass"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-green-200">
+                        {% if oldPassError %}
+                        <p class="text-red-600 text-sm mt-1">{{ oldPassError }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label class="font-medium" for="newPass">New Password</label>
+                        <input type="password" name="newPass" id="newPass"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-green-200">
+                    </div>
+
+                    <div>
+                        <label class="font-medium" for="confPass">Confirm New Password</label>
+                        <input type="password" name="confPass" id="confPass"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-green-200">
+                        {% if newPassError %}
+                        <p class="text-red-600 text-sm mt-1">{{ newPassError }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit"
+                            class="bg-green-600 text-white px-6 py-2 rounded-xl hover:bg-green-700 transition">
+                            Change Password
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HISTORY -->
+        {% if history_items %}
+        <div class="bg-white shadow rounded-2xl p-6 mt-10">
+
+            <h3 class="text-2xl font-bold text-center text-indigo-700">Scan History</h3>
+            <hr class="my-3">
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                {% for history in history_items %}
+                <div class="bg-gray-50 rounded-xl shadow p-4">
+
+                    <div class="flex gap-4">
+
+                        <img src="{{ history.image }}" class="rounded-lg shadow max-h-40 object-contain bg-white">
+
+                        <div>
+                            <p class="text-lg">
+                                <b>Result:</b>
+                                <span class="font-bold text-green-700">{{ history.result }}</span>
+                            </p>
+
+                            <p class="text-gray-600 mt-2">
+                                <b>Scan Date:</b>
+                                <span class="scanDate" data-date="{{ history.date_created }}"></span>
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+        {% endif %}
+
+    </section>
+
+    {% include 'footer.html' %}
+
+
+
+    <!-- DATE FORMATTER -->
+    <script>
+        document.querySelectorAll(".scanDate").forEach(el => {
+            const raw = el.dataset.date;
+
+            try {
+                const date = new Date(raw);
+                const formatted = date.toLocaleString(undefined, {
+                    year: "numeric",
+                    month: "short",
+                    day: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+                el.innerText = formatted;
+
+            } catch {
+                el.innerText = raw; // fallback
+            }
+        });
+    </script>
+
+</body>
+
+</html>

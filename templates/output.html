@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan | CottonGuard AI</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+    {% include 'navbar.html' %}
+
+    <section class="max-w-6xl mx-auto px-6 py-10">
+
+        <!-- HEADER -->
+        <div class="bg-white shadow rounded-2xl p-6">
+            <h1 class="text-3xl font-bold text-indigo-700 text-center">
+                Cotton Leaf Disease Scan
+            </h1>
+            <p class="text-center text-gray-600 mt-2">
+                Upload a cotton leaf image and select a deep learning model to detect disease.
+            </p>
+        </div>
+
+
+        <!-- MAIN GRID -->
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+
+            <!-- FORM CARD -->
+            <div class="bg-white shadow rounded-2xl p-6">
+
+                <h2 class="text-xl font-semibold text-indigo-600 mb-3">Upload Image</h2>
+                <hr class="mb-4">
+
+                <form action="" method="post" enctype="multipart/form-data" class="space-y-4">
+
+                    <div>
+                        <label class="font-medium">Select Model</label>
+                        <select name="model" id="model"
+                            class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-indigo-200">
+                            <option value="0">EfficientNet</option>
+                            <option value="1">CNN</option>
+                            <option value="2">InceptionResNet</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="font-medium">Select Image</label>
+                        <input type="file" name="imagefile" id="fileInput" accept="image/*"
+                            class="w-full border rounded-lg px-3 py-2 mt-1 focus:ring focus:ring-indigo-200">
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit"
+                            class="bg-indigo-600 text-white px-6 py-2 rounded-xl hover:bg-indigo-700 transition">
+                            Submit
+                        </button>
+                        {% if error %}
+                    <p id="noFileMsg" style="color: red; font-weight: bold; margin-top: 10px;">
+                        {{ error }}
+                    </p>
+                    {% endif %}
+                    </div>
+
+                </form>
+            </div>
+
+
+            <!-- PREVIEW CARD -->
+            <div class="bg-white shadow rounded-2xl p-6">
+
+                <h2 class="text-xl font-semibold text-green-600 mb-3">Image Preview</h2>
+                <hr class="mb-4">
+
+                <div class="flex justify-center">
+
+                    <img id="preview" src="{% if image %}{{ image }}{% endif %}"
+                        class="max-h-80 rounded-xl shadow {% if not image %}hidden{% endif %}">
+
+                </div>
+
+                <p id="noImg" class="text-center text-gray-500 {% if image %}hidden{% endif %}">
+                    No image selected yet
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RESULT CARD -->
+        <div class="bg-white shadow rounded-2xl p-6 mt-10">
+
+            <h2 class="text-2xl font-semibold text-center text-indigo-700">Prediction Result</h2>
+            <hr class="my-3">
+
+            {% if result %}
+            <p class="text-center text-lg">
+                <b>Result — </b>
+                Leaf is classified as:
+                <span class="font-bold text-green-700">{{ result }}</span>
+            </p>
+            {% else %}
+            <p class="text-center text-gray-500">
+                Submit an image to view prediction results.
+            </p>
+            {% endif %}
+        </div>
+
+
+    </section>
+
+    {% include 'footer.html' %}
+
+
+
+    <!-- IMAGE PREVIEW SCRIPT -->
+    <script>
+        const fileInput = document.getElementById("fileInput");
+        const preview = document.getElementById("preview");
+        const noImg = document.getElementById("noImg");
+
+        fileInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function () {
+                    preview.src = reader.result;
+                    preview.classList.remove("hidden");
+                    noImg.classList.add("hidden");
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = "";
+                preview.classList.add("hidden");
+                noImg.classList.remove("hidden");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

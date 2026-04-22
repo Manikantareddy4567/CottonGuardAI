@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Register — CottonGuard AI</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<script>
+function showRegister() {
+  const login = document.getElementById("loginCard");
+  const image = document.getElementById("imageCard");
+  const register = document.getElementById("registerCard");
+
+  // hide login
+  login.classList.add("hidden");
+
+  // move image to left (swap position)
+  image.classList.add("col-start-1");
+  image.classList.remove("col-start-2");
+
+  // show register on right
+  register.classList.remove("hidden");
+}
+
+function showLogin() {
+  const login = document.getElementById("loginCard");
+  const image = document.getElementById("imageCard");
+  const register = document.getElementById("registerCard");
+
+  // show login
+  login.classList.remove("hidden");
+
+  // reset image position
+  image.classList.remove("col-start-1");
+  image.classList.add("col-start-2");
+
+  // hide register
+  register.classList.add("hidden");
+}
+</script>
+<body class="bg-gray-100">
+
+    {% include 'navbar.html' %}
+
+    <section class="min-h-screen flex items-center justify-center px-4 bg-gray-100">
+
+  <div class="max-w-6xl w-full grid grid-cols-2 gap-8 items-center">
+
+    <!-- LOGIN CARD -->
+    <div id="loginCard"
+     class="bg-white rounded-2xl shadow-xl p-8
+            transition-all duration-300 ease-out
+            hover:-translate-y-2 hover:shadow-2xl">
+
+      <h2 class="text-3xl font-bold text-indigo-700 text-center">Login</h2>
+      <p class="text-center text-gray-500 text-sm mt-1">
+        Cotton Leaf Disease Detection
+      </p>
+      <hr class="my-4">
+
+      <form action="/login" method="post" class="space-y-5">
+        <input type="text" name="username" placeholder="Username" required
+          class="w-full border rounded-xl px-4 py-2 focus:ring focus:ring-indigo-200">
+        <input type="password" name="password" placeholder="Password" required
+          class="w-full border rounded-xl px-4 py-2 focus:ring focus:ring-indigo-200">
+
+        <button class="w-full bg-indigo-600 text-white py-2 rounded-full hover:bg-indigo-700">
+          Login
+        </button>
+      </form>
+
+      <p class="text-center mt-6 text-sm">
+        Don’t have an account?
+        <button onclick="showRegister()" class="text-indigo-600 font-medium hover:underline">
+          Register here
+        </button>
+      </p>
+    </div>
+
+    <!-- IMAGE CARD -->
+    <div id="imageCard"
+     class="bg-white rounded-2xl shadow-xl p-4
+            transition-all duration-300 ease-out
+            hover:-translate-y-2 hover:shadow-2xl">
+
+      <img src="{{ url_for('static', filename='images/bg/logincotton.jpg') }}"
+           class="rounded-xl object-cover h-[420px] w-full">
+      <p class="text-center text-xs text-gray-500 mt-2">
+        AI-powered cotton leaf analysis
+      </p>
+    </div>
+
+    <!-- REGISTER CARD (hidden initially) -->
+    <div id="registerCard"
+     class="bg-white rounded-2xl shadow-xl p-8 hidden
+            transition-all duration-300 ease-out
+            hover:-translate-y-2 hover:shadow-2xl">
+
+      <h2 class="text-3xl font-bold text-green-700 text-center">Register</h2>
+      <p class="text-center text-gray-500 text-sm mt-1">
+        Create your CottonGuard AI account
+      </p>
+      <hr class="my-4">
+
+      <form action="/register" method="post" class="space-y-5">
+        <input type="text" name="name" placeholder="Username" required
+          class="w-full border rounded-xl px-4 py-2 focus:ring focus:ring-green-200">
+        <input type="email" name="email" placeholder="Email" required
+          class="w-full border rounded-xl px-4 py-2 focus:ring focus:ring-green-200">
+        <input type="password" name="newPass" placeholder="Password" required
+          class="w-full border rounded-xl px-4 py-2 focus:ring focus:ring-green-200">
+        <input type="password" name="confPass" placeholder="Confirm Password" required
+          class="w-full border rounded-xl px-4 py-2 focus:ring focus:ring-green-200">
+
+        <button class="w-full bg-green-600 text-white py-2 rounded-full hover:bg-green-700">
+          Register
+        </button>
+      </form>
+
+      <p class="text-center mt-6 text-sm">
+        Already have an account?
+        <button onclick="showLogin()" class="text-green-700 font-medium hover:underline">
+          Login here
+        </button>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+    {% include 'footer.html' %}
+
+    <!-- SIMPLE TOGGLE SCRIPT -->
+    <script>
+        const registerCard = document.getElementById("registerCard");
+        const openRegister = document.getElementById("openRegister");
+        const openLogin = document.getElementById("openLogin");
+
+        openRegister.onclick = () => {
+            registerCard.classList.remove("h-0");
+            registerCard.classList.remove("!p-0");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        openLogin.onclick = () => {
+            registerCard.classList.add("h-0");
+            registerCard.classList.add("!p-0");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        // Auto open register if reg error exists
+        {% if regError %}
+        registerCard.classList.remove("h-0");
+        registerCard.classList.remove("!p-0");
+        {% endif %}
+    </script>
+
+</body>
+
+</html>

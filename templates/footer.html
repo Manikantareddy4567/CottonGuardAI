@@ -1,0 +1,56 @@
+<footer class="bg-indigo-900 text-gray-200 mt-10">
+    <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-8">
+
+        <!-- Brand & Links -->
+        <div>
+            <h4 class="text-xl font-semibold text-center md:text-left">
+                CottonGuard AI
+            </h4>
+            <hr class="my-3 border-gray-600">
+
+            <div class="flex flex-col space-y-2 text-sm">
+                <a href="/" class="hover:text-white">Home</a>
+                <a href="/about" class="hover:text-white">About</a>
+                <a href="/model" class="hover:text-white">Deep Learning</a>
+                <a href="/model#result" class="hover:text-white">Model Results</a>
+
+                {% if not session.get('logged') %}
+                <a href="/login" class="hover:text-white">Login</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Useful Links -->
+        <div>
+            <h4 class="text-xl font-semibold text-center md:text-left">
+                Useful Links
+            </h4>
+            <hr class="my-3 border-gray-600">
+
+            <div class="flex flex-col space-y-2 text-sm">
+                <a href="/#" class="hover:text-white">Know More</a>
+            </div>
+        </div>
+
+        <!-- (Optional) Project Summary -->
+        <div>
+            <h4 class="text-xl font-semibold text-center md:text-left">
+                About the Project
+            </h4>
+            <hr class="my-3 border-gray-600">
+
+            <p class="text-sm leading-relaxed">
+                CottonGuard AI helps detect and classify cotton plant diseases
+                using deep learning — supporting farmers with faster and more
+                accurate crop-health insights.
+            </p>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="bg-indigo-950 py-3">
+        <p class="text-center text-sm text-gray-300 m-0">
+            CottonGuard AI &copy; 2026 — All Rights Reserved
+        </p>
+    </div>
+</footer>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+
+            <!-- Logo -->
+            <a href="/" class="text-xl font-bold tracking-wide text-indigo-600">
+                CottonGuard AI
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" class="text-3xl md:hidden text-gray-700 focus:outline-none transition">
+                <ion-icon name="menu-outline"></ion-icon>
+            </button>
+
+            <!-- Menu -->
+            <ul id="menu" class="hidden md:flex space-x-6 text-gray-700 font-medium">
+
+                <li><a href="/" class="hover:text-indigo-600 transition">Home</a></li>
+                <li><a href="/about" class="hover:text-indigo-600 transition">About</a></li>
+                <li><a href="/model" class="hover:text-indigo-600 transition">Deep Learning</a></li>
+
+                {% if session.get('logged') %}
+                <li><a href="/output" class="hover:text-indigo-600 transition">Scan</a></li>
+                <li><a href="/profile" class="hover:text-indigo-600 transition">Profile</a></li>
+                <li><a href="/logout" class="hover:text-red-600 transition">Logout</a></li>
+                {% else %}
+                <li><a href="/login" class="hover:text-indigo-600 transition">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <!-- MOBILE DROPDOWN -->
+        <div id="mobileMenu" class="md:hidden hidden px-6 pb-4 bg-white shadow">
+
+            <a href="/" class="block py-2 hover:text-indigo-600">Home</a>
+            <a href="/about" class="block py-2 hover:text-indigo-600">About</a>
+            <a href="/model" class="block py-2 hover:text-indigo-600">Deep Learning</a>
+
+            {% if session.get('logged') %}
+            <a href="/output" class="block py-2 hover:text-indigo-600">Scan</a>
+            <a href="/profile" class="block py-2 hover:text-indigo-600">Profile</a>
+            <a href="/logout" class="block py-2 hover:text-red-600">Logout</a>
+            {% else %}
+            <a href="/login" class="block py-2 hover:text-indigo-600">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+
+    <!-- SIMPLE MENU SCRIPT -->
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+    </script>
+
+</body>
+
+</html>

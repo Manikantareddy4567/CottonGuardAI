@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — CottonGuard AI</title>
+</head>
+
+<body class="bg-gray-50">
+
+    {% include 'navbar.html' %}
+
+    <!-- HEADER SECTION -->
+    <section class="bg-indigo-50 py-10">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+
+            <img src="{{ url_for('static', filename='images/bg/bg (1).jpg') }}" class="rounded-2xl shadow-md">
+
+            <div class="bg-white shadow p-6 rounded-2xl">
+                <h2 class="text-3xl font-bold text-indigo-700">About Us</h2>
+                <hr class="my-3">
+
+                <p class="text-gray-700 leading-relaxed">
+                    <b>CottonGuard AI</b> is an intelligent crop-health platform built to
+                    detect and classify diseases in cotton plants using deep learning.
+                    Our goal is to help farmers identify diseases early, reduce economic
+                    losses, and improve crop quality through AI-powered insights.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CARDS SECTION -->
+    <section class="max-w-7xl mx-auto px-6 mt-10 mb-16">
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <!-- Vision -->
+            <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+                <ion-icon name="leaf-outline" class="text-4xl text-green-600"></ion-icon>
+
+                <h3 class="text-xl font-semibold mt-3">Our Vision</h3>
+
+                <p class="text-gray-700 mt-2">
+                    We envision a world where farmers have instant, affordable access
+                    to accurate crop-health diagnostics — helping protect cotton yield
+                    and ensuring sustainable agriculture globally.
+                </p>
+            </div>
+
+            <!-- Team -->
+            <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+                <ion-icon name="people-circle-outline" class="text-4xl text-indigo-600"></ion-icon>
+
+                <h3 class="text-xl font-semibold mt-3">Our Team</h3>
+
+                <p class="text-gray-700 mt-2">
+                    Our team consists of AI engineers, agricultural researchers,
+                    and technology enthusiasts passionate about solving real-world
+                    problems through artificial intelligence and data-driven insights.
+                </p>
+            </div>
+
+            <!-- Technology -->
+            <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+                <ion-icon name="hardware-chip-outline" class="text-4xl text-amber-600"></ion-icon>
+
+                <h3 class="text-xl font-semibold mt-3">Our Technology</h3>
+
+                <p class="text-gray-700 mt-2">
+                    Using deep learning and image classification models,
+                    CottonGuard AI analyzes leaf images to identify diseases such as
+                    bacterial blight, leaf spot, wilt, and more — delivering fast and
+                    reliable predictions.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+
+</body>
+
+</html>
