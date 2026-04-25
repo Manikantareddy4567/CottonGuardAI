@@ -5,7 +5,7 @@ username - 'admin'
 password - 'admin'
 
 # Python 3.12 basic virtual environment is in 'env' folder
-#Download the required models from the following link to ensure the project runs correctly: `https://drive.google.com/drive/folders/1iB0aTDxgyw2odWSH4mr9zU2f3pTEWejW?usp=sharing`.
+# Download the required models from the following link to ensure the project runs correctly: `https://drive.google.com/drive/folders/1iB0aTDxgyw2odWSH4mr9zU2f3pTEWejW?usp=sharing`.
 
 # Activate the environment by executing command
 env\Scripts\activate
